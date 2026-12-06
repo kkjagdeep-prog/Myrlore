@@ -57,15 +57,12 @@
     }
   }
 
-  // Normal page-load completion.
   window.addEventListener("load", () => {
     window.setTimeout(hideLoader, 450);
   }, { once: true });
 
-  // Independent fallback if a script or external resource fails.
   window.setTimeout(hideLoader, 6000);
 
-  // Also recover when the page is restored from browser cache.
   window.addEventListener("pageshow", event => {
     if (event.persisted) hideLoader();
   });
@@ -129,7 +126,6 @@
   document.addEventListener("keydown", event => {
     if (event.key === "Escape") {
       closeMenu();
-      closeCaseStudy();
       closeSecretArchive();
     }
   });
@@ -164,24 +160,16 @@
 
     animateCursor();
 
-    $$("a, button, .work-card").forEach(element => {
+    $$("a, button").forEach(element => {
       element.addEventListener("mouseenter", () => {
         cursorGlow.classList.add("is-active", "cursor-hover");
-
-        if (element.matches(".work-card")) {
-          cursorGlow.classList.add("cursor-project");
-          cursorGlow.dataset.label = "VIEW PROJECT";
-        }
       });
 
       element.addEventListener("mouseleave", () => {
         cursorGlow.classList.remove(
           "is-active",
-          "cursor-hover",
-          "cursor-project"
+          "cursor-hover"
         );
-
-        cursorGlow.removeAttribute("data-label");
       });
     });
   }
@@ -290,435 +278,6 @@
         item.classList.add("is-open", "is-active");
       }
     });
-  });
-
-  /* ==========================================
-     PROJECT DATA
-  ========================================== */
-
-  const projects = {
-    corroguard: {
-      number: "PROJECT / 001",
-      title: "CorroGuard",
-      category: "ENGINEERING · DIGITAL PLATFORM",
-      summary: "An interactive engineering chemistry platform exploring corrosion analysis and prevention.",
-      overview: "CorroGuard is an educational engineering chemistry project designed to explain corrosion risk through interactive analysis, material information and prevention concepts.",
-      features: [
-        "Interactive corrosion risk calculator",
-        "Metal material information",
-        "Metal compatibility checker",
-        "Corrosion type explanations",
-        "Case studies and prevention information"
-      ],
-      technologies: ["HTML", "CSS", "JavaScript", "Chart.js"],
-      status: "ACADEMIC CAPSTONE PROJECT",
-      symbol: "CG",
-      caption: "MATERIAL INTELLIGENCE",
-      visual: "corro"
-    },
-
-    floodwatch: {
-      number: "PROJECT / 002",
-      title: "FloodWatch Chennai",
-      category: "DATA · MAPPING · WEB PLATFORM",
-      summary: "A web-based flood awareness and risk analysis platform focused on Chennai.",
-      overview: "FloodWatch Chennai brings rainfall information, drainage infrastructure and geographic data together in an interactive platform for exploring urban flood-related information.",
-      features: [
-        "Rainfall statistics and visualisations",
-        "Annual rainfall comparisons",
-        "Interactive drainage infrastructure map",
-        "Zone and ward search",
-        "Drainage condition information",
-        "Flood risk and awareness sections"
-      ],
-      technologies: ["HTML", "CSS", "JavaScript", "Leaflet", "Chart.js", "Python"],
-      status: "ACADEMIC CAPSTONE PROJECT",
-      symbol: "FW",
-      caption: "CHENNAI / INDIA",
-      visual: "flood"
-    },
-
-    aether: {
-      number: "PROJECT / 003",
-      title: "AETHER",
-      category: "DIGITAL EXPERIENCE",
-      summary: "An exploration of immersive digital environments and expressive 3D design.",
-      overview: "AETHER is a creative concept exploring how three-dimensional visuals and interactive interfaces can create distinctive digital experiences.",
-      features: [
-        "Immersive visual direction",
-        "3D interface concepts",
-        "Interactive experience planning",
-        "Experimental digital layouts"
-      ],
-      technologies: ["Three.js", "JavaScript", "WebGL", "CSS"],
-      status: "INDEPENDENT CONCEPT",
-      symbol: "A",
-      caption: "IMMERSIVE DIGITAL WORLDS",
-      visual: "aether"
-    },
-
-    nexus: {
-      number: "PROJECT / 004",
-      title: "NEXUS AI",
-      category: "DIGITAL PRODUCT",
-      summary: "A concept for an intelligent interface and unified command dashboard.",
-      overview: "NEXUS AI is a conceptual product direction exploring how complex information and AI-assisted workflows might be presented through a clear digital interface.",
-      features: [
-        "Dashboard interface concept",
-        "Information hierarchy",
-        "AI interaction concepts",
-        "Visual system exploration"
-      ],
-      technologies: ["HTML", "CSS", "JavaScript"],
-      status: "INDEPENDENT CONCEPT",
-      symbol: "N",
-      caption: "INTELLIGENCE INTERFACE",
-      visual: "nexus"
-    },
-
-    monolith: {
-      number: "PROJECT / 005",
-      title: "MONOLITH",
-      category: "DIGITAL EXPERIENCE",
-      summary: "A study in minimal digital architecture and bold visual composition.",
-      overview: "MONOLITH is a conceptual exploration of structured layouts, restrained visual language and digital presentation.",
-      features: [
-        "Minimal interface direction",
-        "Editorial layout exploration",
-        "Typography studies",
-        "Visual composition"
-      ],
-      technologies: ["HTML", "CSS", "JavaScript"],
-      status: "INDEPENDENT CONCEPT",
-      symbol: "M",
-      caption: "STRUCTURE / FORM",
-      visual: "monolith"
-    },
-
-    sentinel: {
-      number: "PROJECT / 006",
-      title: "SENTINEL",
-      category: "DATA · DIGITAL PRODUCT",
-      summary: "A conceptual monitoring dashboard focused on clarity and information.",
-      overview: "SENTINEL explores a dashboard concept for presenting system information and monitoring data through a structured interface.",
-      features: [
-        "Monitoring dashboard concept",
-        "Information visualisation",
-        "Interface hierarchy",
-        "Data presentation"
-      ],
-      technologies: ["HTML", "CSS", "JavaScript"],
-      status: "INDEPENDENT CONCEPT",
-      symbol: "S",
-      caption: "SYSTEM MONITORING",
-      visual: "sentinel"
-    },
-
-    form01: {
-      number: "PROJECT / 007",
-      title: "FORM 01",
-      category: "CREATIVE EXPERIMENT",
-      summary: "An experimental study of geometry, typography and digital form.",
-      overview: "FORM 01 explores the relationship between simple geometry, visual rhythm and expressive digital composition.",
-      features: [
-        "Geometric compositions",
-        "Typography experiments",
-        "Motion studies",
-        "Visual exploration"
-      ],
-      technologies: ["HTML", "CSS", "JavaScript"],
-      status: "CREATIVE EXPERIMENT",
-      symbol: "F",
-      caption: "FORM / STUDY 001",
-      visual: "form"
-    },
-
-    orbital: {
-      number: "PROJECT / 008",
-      title: "ORBITAL",
-      category: "CREATIVE EXPERIMENT",
-      summary: "A motion and interaction study inspired by orbital movement.",
-      overview: "ORBITAL is an experimental visual concept using circular movement and spatial composition to explore motion in digital interfaces.",
-      features: [
-        "Orbital motion studies",
-        "Animated visual elements",
-        "Spatial composition",
-        "Interaction exploration"
-      ],
-      technologies: ["JavaScript", "CSS", "Three.js"],
-      status: "CREATIVE EXPERIMENT",
-      symbol: "O",
-      caption: "MOTION / ORBIT",
-      visual: "orbital"
-    },
-
-    sonora: {
-      number: "PROJECT / 009",
-      title: "SONORA",
-      category: "DIGITAL EXPERIENCE",
-      summary: "A conceptual digital experience exploring sound and visual identity.",
-      overview: "SONORA is a creative concept exploring the visual language of sound through digital composition and interface design.",
-      features: [
-        "Sound-inspired visual direction",
-        "Interface concept",
-        "Typography exploration",
-        "Digital identity studies"
-      ],
-      technologies: ["HTML", "CSS", "JavaScript"],
-      status: "INDEPENDENT CONCEPT",
-      symbol: "SO",
-      caption: "SOUND / EXPERIENCE",
-      visual: "sonora"
-    },
-
-    atlas: {
-      number: "PROJECT / 010",
-      title: "ATLAS",
-      category: "DATA · MAPPING",
-      summary: "A conceptual exploration of geographic information and digital mapping.",
-      overview: "ATLAS explores how geographic information can be organised and presented through accessible digital interfaces.",
-      features: [
-        "Mapping interface concept",
-        "Geographic data presentation",
-        "Location-based information",
-        "Visual hierarchy"
-      ],
-      technologies: ["JavaScript", "Leaflet", "HTML", "CSS"],
-      status: "INDEPENDENT CONCEPT",
-      symbol: "AT",
-      caption: "GEOGRAPHIC EXPLORATION",
-      visual: "atlas"
-    },
-
-    apex: {
-      number: "PROJECT / 011",
-      title: "APEX",
-      category: "DIGITAL EXPERIENCE",
-      summary: "A concept exploring high-impact digital presentation and interaction.",
-      overview: "APEX is a conceptual study of digital presentation, expressive typography and a confident visual system.",
-      features: [
-        "Visual identity direction",
-        "Digital layout concept",
-        "Typography studies",
-        "Interaction planning"
-      ],
-      technologies: ["HTML", "CSS", "JavaScript"],
-      status: "INDEPENDENT CONCEPT",
-      symbol: "A",
-      caption: "BEYOND THE EXPECTED",
-      visual: "apex"
-    },
-
-    echo: {
-      number: "PROJECT / 012",
-      title: "ECHO",
-      category: "CREATIVE EXPERIMENT",
-      summary: "A digital identity study exploring personal data and visual expression.",
-      overview: "ECHO is a creative experiment exploring how digital identity and personal information might be represented through a distinctive visual system.",
-      features: [
-        "Digital identity exploration",
-        "Personal data concept",
-        "Visual system studies",
-        "Experimental interface direction"
-      ],
-      technologies: ["HTML", "CSS", "JavaScript"],
-      status: "CREATIVE EXPERIMENT",
-      symbol: "E",
-      caption: "DIGITAL IDENTITY STUDY",
-      visual: "echo"
-    }
-  };
-
-  /* ==========================================
-     PROJECT FILTERS
-  ========================================== */
-
-  const projectCards = $$("[data-case-study]");
-  const filterButtons = $$("[data-filter]");
-
-  function applyProjectFilter(filter) {
-    projectCards.forEach(card => {
-      const category = card.dataset.projectCategory || "";
-      const visible = filter === "all" || category === filter;
-
-      card.hidden = !visible;
-      card.classList.toggle("is-filtered-out", !visible);
-    });
-
-    filterButtons.forEach(button => {
-      const active = button.dataset.filter === filter;
-
-      button.classList.toggle("active", active);
-      button.setAttribute("aria-pressed", String(active));
-    });
-  }
-
-  filterButtons.forEach(button => {
-    button.addEventListener("click", () => {
-      applyProjectFilter(button.dataset.filter || "all");
-    });
-  });
-
-  /* ==========================================
-     CASE STUDY MODAL
-  ========================================== */
-
-  const caseModal = $("#caseStudyModal");
-  const casePanel = $(".case-panel", caseModal || document);
-
-  const caseHeroArt = $("#caseHeroArt");
-  const caseIndex = $("#caseIndex");
-  const caseSymbol = $("#caseSymbol");
-  const caseArtCaption = $("#caseArtCaption");
-  const caseCategory = $("#caseCategory");
-  const caseTitle = $("#caseTitle");
-  const caseSummary = $("#caseSummary");
-  const caseOverview = $("#caseOverview");
-  const caseFeatures = $("#caseFeatures");
-  const caseTech = $("#caseTech");
-  const caseStatusText = $("#caseStatusText");
-
-  let lastFocusedElement = null;
-
-  function populateCaseStudy(projectId) {
-    const project = projects[projectId];
-
-    if (!project) return false;
-
-    if (caseIndex) caseIndex.textContent = project.number;
-    if (caseSymbol) caseSymbol.textContent = project.symbol;
-    if (caseArtCaption) caseArtCaption.textContent = project.caption;
-    if (caseCategory) caseCategory.textContent = project.category;
-    if (caseTitle) caseTitle.textContent = project.title;
-    if (caseSummary) caseSummary.textContent = project.summary;
-    if (caseOverview) caseOverview.textContent = project.overview;
-
-    if (caseStatusText) {
-      caseStatusText.textContent = project.status;
-    }
-
-    if (caseHeroArt) {
-      Object.values(projects).forEach(entry => {
-        caseHeroArt.classList.remove(`case-art-${entry.visual}`);
-      });
-
-      caseHeroArt.dataset.project = projectId;
-      caseHeroArt.classList.add(`case-art-${project.visual}`);
-    }
-
-    if (caseFeatures) {
-      caseFeatures.replaceChildren();
-
-      project.features.forEach(feature => {
-        const item = document.createElement("li");
-        item.textContent = feature;
-        caseFeatures.appendChild(item);
-      });
-    }
-
-    if (caseTech) {
-      caseTech.replaceChildren();
-
-      project.technologies.forEach(technology => {
-        const tag = document.createElement("span");
-        tag.className = "case-tech-tag";
-        tag.textContent = technology;
-        caseTech.appendChild(tag);
-      });
-    }
-
-    return true;
-  }
-
-  function openCaseStudy(projectId, trigger) {
-    if (!caseModal || !populateCaseStudy(projectId)) return;
-
-    lastFocusedElement = trigger || document.activeElement;
-
-    caseModal.classList.add("is-open");
-    caseModal.setAttribute("aria-hidden", "false");
-    caseModal.removeAttribute("inert");
-
-    body.classList.add("case-open");
-
-    if (gsapInstance && !reducedMotion && casePanel) {
-      gsapInstance.fromTo(
-        casePanel,
-        { opacity: 0.65 },
-        {
-          opacity: 1,
-          duration: 0.45,
-          ease: "power2.out",
-          clearProps: "opacity"
-        }
-      );
-    }
-
-    window.setTimeout(() => {
-      casePanel?.focus();
-    }, 50);
-  }
-
-  function closeCaseStudy() {
-    if (!caseModal) return;
-
-    caseModal.classList.remove("is-open");
-    caseModal.setAttribute("aria-hidden", "true");
-    caseModal.setAttribute("inert", "");
-
-    body.classList.remove("case-open");
-
-    if (lastFocusedElement?.isConnected) {
-      lastFocusedElement.focus();
-    }
-  }
-
-  projectCards.forEach(card => {
-    card.addEventListener("click", event => {
-      const projectId = card.dataset.caseStudy;
-
-      if (!projects[projectId]) return;
-
-      event.preventDefault();
-      openCaseStudy(projectId, card);
-    });
-  });
-
-  $$("[data-case-close]").forEach(button => {
-    button.addEventListener("click", closeCaseStudy);
-  });
-
-  $("#caseClose")?.addEventListener("click", closeCaseStudy);
-
-  caseModal?.addEventListener("click", event => {
-    if (event.target === caseModal) {
-      closeCaseStudy();
-    }
-  });
-
-  casePanel?.addEventListener("keydown", event => {
-    if (event.key !== "Tab") return;
-
-    const focusable = $$(
-      'a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])',
-      casePanel
-    ).filter(element => element.offsetParent !== null);
-
-    if (!focusable.length) return;
-
-    const first = focusable[0];
-    const last = focusable[focusable.length - 1];
-
-    if (event.shiftKey && document.activeElement === first) {
-      event.preventDefault();
-      last.focus();
-    } else if (
-      !event.shiftKey &&
-      document.activeElement === last
-    ) {
-      event.preventDefault();
-      first.focus();
-    }
   });
 
   /* ==========================================
@@ -1234,6 +793,8 @@
     secretOverlay = document.createElement("div");
     secretOverlay.className = "secret-archive";
     secretOverlay.id = "secretArchive";
+    secretOverlay.setAttribute("aria-hidden", "true");
+    secretOverlay.setAttribute("inert", "");
 
     secretOverlay.innerHTML = `
       <div class="secret-flash" aria-hidden="true"></div>
@@ -1347,6 +908,8 @@
     const overlay = createSecretArchive();
 
     overlay.classList.add("is-active");
+    overlay.setAttribute("aria-hidden", "false");
+    overlay.removeAttribute("inert");
 
     body.classList.add("secret-open");
 
@@ -1392,6 +955,9 @@
     secretActive = false;
 
     secretOverlay.classList.remove("is-active");
+    secretOverlay.setAttribute("aria-hidden", "true");
+    secretOverlay.setAttribute("inert", "");
+
     body.classList.remove("secret-open");
 
     if (gsapInstance && !reducedMotion) {
@@ -1430,15 +996,9 @@
      INITIAL STATE
   ========================================== */
 
-  // Ensure hidden panels start in the correct state.
   if (menuPanel) {
     menuPanel.setAttribute("aria-hidden", "true");
     menuPanel.setAttribute("inert", "");
-  }
-
-  if (caseModal) {
-    caseModal.setAttribute("aria-hidden", "true");
-    caseModal.setAttribute("inert", "");
   }
 
   console.info("MYRLORE interaction system initialised.");
