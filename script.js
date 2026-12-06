@@ -2,6 +2,7 @@
 /* ==========================================
    MYRLORE® — MAIN INTERACTION SYSTEM
    A2 CHROME SCULPTURE · GSAP · UI
+   CINEMATIC SERVICES ACCORDION
    CAPRI CINEMATIC SECRET ARCHIVE
 ========================================== */
 
@@ -163,7 +164,10 @@
 
     $$("a, button").forEach(element => {
       element.addEventListener("mouseenter", () => {
-        cursorGlow.classList.add("is-active", "cursor-hover");
+        cursorGlow.classList.add(
+          "is-active",
+          "cursor-hover"
+        );
       });
 
       element.addEventListener("mouseleave", () => {
@@ -238,34 +242,43 @@
 
   /* ==========================================
      SERVICES ACCORDION
-     SMOOTH OPEN / CLOSE
+     SLOW CINEMATIC OPEN / CLOSE
   ========================================== */
 
   const serviceItems = $$(".service-item");
 
+  function getServiceElements(item) {
+    return {
+      trigger: $(".service-trigger", item),
+      panel: $(".service-details", item),
+      inner: $(".service-details-inner", item)
+    };
+  }
+
   function setServiceState(item, shouldOpen) {
-    const trigger = $(".service-trigger", item);
-    const panel = $(".service-details", item);
+    const { trigger, panel, inner } =
+      getServiceElements(item);
 
     if (!trigger || !panel) return;
+
+    const currentlyOpen =
+      item.classList.contains("is-open");
+
+    if (currentlyOpen === shouldOpen) return;
 
     item.classList.toggle("is-open", shouldOpen);
     item.classList.toggle("is-active", shouldOpen);
 
     trigger.setAttribute(
       "aria-expanded",
-      shouldOpen ? "true" : "false"
+      String(shouldOpen)
     );
 
     panel.setAttribute(
       "aria-hidden",
-      shouldOpen ? "false" : "true"
+      String(!shouldOpen)
     );
 
-    /*
-      Keep the panel in the document while it animates.
-      The CSS grid transition controls its height.
-    */
     panel.hidden = false;
 
     if (shouldOpen) {
@@ -273,31 +286,161 @@
     } else {
       panel.setAttribute("inert", "");
     }
+
+    if (!gsapInstance || reducedMotion) {
+      panel.style.height = shouldOpen ? "auto" : "0px";
+      panel.style.opacity = shouldOpen ? "1" : "0";
+
+      if (inner) {
+        inner.style.opacity = shouldOpen ? "1" : "0";
+        inner.style.transform = shouldOpen
+          ? "translateY(0)"
+          : "translateY(18px)";
+      }
+
+      return;
+    }
+
+    gsapInstance.killTweensOf(panel);
+
+    if (inner) {
+      gsapInstance.killTweensOf(inner);
+    }
+
+    if (shouldOpen) {
+      // Measure the complete natural content height.
+      gsapInstance.set(panel, {
+        height: "auto",
+        opacity: 1,
+        overflow: "hidden"
+      });
+
+      const fullHeight = panel.scrollHeight;
+
+      // Reset to closed before beginning the animation.
+      gsapInstance.set(panel, {
+        height: 0,
+        opacity: 0
+      });
+
+      if (inner) {
+        gsapInstance.set(inner, {
+          y: 24,
+          opacity: 0
+        });
+      }
+
+      // Gradually unfold the panel.
+      const timeline = gsapInstance.timeline();
+
+      timeline.to(panel, {
+        height: fullHeight,
+        opacity: 1,
+        duration: 1.25,
+        ease: "power3.inOut"
+      });
+
+      // Reveal the contents slightly after the panel begins opening.
+      if (inner) {
+        timeline.to(inner, {
+          y: 0,
+          opacity: 1,
+          duration: 0.9,
+          ease: "power3.out"
+        }, "-=0.65");
+      }
+
+      timeline.set(panel, {
+        height: "auto",
+        overflow: "visible"
+      });
+
+    } else {
+      // Capture the current height before closing.
+      const currentHeight = panel.getBoundingClientRect().height;
+
+      gsapInstance.set(panel, {
+        height: currentHeight,
+        overflow: "hidden"
+      });
+
+      const timeline = gsapInstance.timeline({
+        onComplete: () => {
+          panel.style.height = "0px";
+          panel.style.opacity = "0";
+        }
+      });
+
+      // Fade the content first.
+      if (inner) {
+        timeline.to(inner, {
+          y: 14,
+          opacity: 0,
+          duration: 0.32,
+          ease: "power2.in"
+        });
+      }
+
+      // Then fold the complete panel closed.
+      timeline.to(panel, {
+        height: 0,
+        opacity: 0,
+        duration: 0.85,
+        ease: "power3.inOut"
+      }, inner ? "-=0.05" : 0);
+    }
   }
 
   function closeAllServices(exceptItem = null) {
     serviceItems.forEach(item => {
       if (item === exceptItem) return;
-      setServiceState(item, false);
+
+      if (item.classList.contains("is-open")) {
+        setServiceState(item, false);
+      }
     });
   }
 
   serviceItems.forEach(item => {
-    const trigger = $(".service-trigger", item);
-    const panel = $(".service-details", item);
+    const { trigger, panel, inner } =
+      getServiceElements(item);
 
     if (!trigger || !panel) return;
 
     const initiallyOpen =
       trigger.getAttribute("aria-expanded") === "true";
 
-    /*
-      Do not use the hidden attribute for the accordion.
-      It prevents the closing animation from being visible.
-    */
     panel.hidden = false;
 
-    setServiceState(item, initiallyOpen);
+    if (initiallyOpen) {
+      item.classList.add("is-open", "is-active");
+
+      panel.setAttribute("aria-hidden", "false");
+      panel.removeAttribute("inert");
+
+      panel.style.height = "auto";
+      panel.style.opacity = "1";
+
+      if (inner) {
+        inner.style.opacity = "1";
+        inner.style.transform = "none";
+      }
+    } else {
+      item.classList.remove("is-open", "is-active");
+
+      trigger.setAttribute("aria-expanded", "false");
+
+      panel.setAttribute("aria-hidden", "true");
+      panel.setAttribute("inert", "");
+
+      panel.style.height = "0px";
+      panel.style.opacity = "0";
+
+      if (inner) {
+        inner.style.opacity = "0";
+        inner.style.transform = "translateY(24px)";
+      }
+    }
 
     trigger.addEventListener("click", () => {
       const isOpen =
@@ -318,30 +461,35 @@
   ========================================== */
 
   if (!touchDevice && !reducedMotion && gsapInstance) {
-    $$("[data-magnetic], .magnetic, .nav-cta").forEach(element => {
-      element.addEventListener("mousemove", event => {
-        const rect = element.getBoundingClientRect();
+    $$("[data-magnetic], .magnetic, .nav-cta")
+      .forEach(element => {
 
-        const x = event.clientX - rect.left - rect.width / 2;
-        const y = event.clientY - rect.top - rect.height / 2;
+        element.addEventListener("mousemove", event => {
+          const rect = element.getBoundingClientRect();
 
-        gsapInstance.to(element, {
-          x: x * 0.15,
-          y: y * 0.15,
-          duration: 0.3,
-          ease: "power2.out"
+          const x =
+            event.clientX - rect.left - rect.width / 2;
+
+          const y =
+            event.clientY - rect.top - rect.height / 2;
+
+          gsapInstance.to(element, {
+            x: x * 0.15,
+            y: y * 0.15,
+            duration: 0.3,
+            ease: "power2.out"
+          });
+        });
+
+        element.addEventListener("mouseleave", () => {
+          gsapInstance.to(element, {
+            x: 0,
+            y: 0,
+            duration: 0.5,
+            ease: "elastic.out(1, 0.4)"
+          });
         });
       });
-
-      element.addEventListener("mouseleave", () => {
-        gsapInstance.to(element, {
-          x: 0,
-          y: 0,
-          duration: 0.5,
-          ease: "elastic.out(1, 0.4)"
-        });
-      });
-    });
   }
 
   /* ==========================================
@@ -433,7 +581,10 @@
       let destination;
 
       try {
-        destination = new URL(href, window.location.href);
+        destination = new URL(
+          href,
+          window.location.href
+        );
       } catch {
         return;
       }
@@ -448,7 +599,8 @@
 
   /* ==========================================
      THREE.JS — A2 CHROME SCULPTURE
-     DYNAMIC IMPORT: UI SURVIVES IMPORT FAILURE
+     DYNAMIC IMPORT
+     UI SURVIVES IMPORT FAILURE
   ========================================== */
 
   async function initialiseThree() {
@@ -488,21 +640,42 @@
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
       renderer.toneMappingExposure = 1.15;
 
-      scene.add(new THREE.AmbientLight(0xffffff, 1.15));
+      scene.add(
+        new THREE.AmbientLight(0xffffff, 1.15)
+      );
 
-      const keyLight = new THREE.DirectionalLight(0xffffff, 3.5);
+      const keyLight = new THREE.DirectionalLight(
+        0xffffff,
+        3.5
+      );
+
       keyLight.position.set(4, 5, 6);
       scene.add(keyLight);
 
-      const fillLight = new THREE.PointLight(0xc6d4e8, 30, 20);
+      const fillLight = new THREE.PointLight(
+        0xc6d4e8,
+        30,
+        20
+      );
+
       fillLight.position.set(-4, 1, 3);
       scene.add(fillLight);
 
-      const rimLight = new THREE.PointLight(0xffffff, 25, 20);
+      const rimLight = new THREE.PointLight(
+        0xffffff,
+        25,
+        20
+      );
+
       rimLight.position.set(3, -4, -2);
       scene.add(rimLight);
 
-      const warmLight = new THREE.PointLight(0xc6b69a, 12, 18);
+      const warmLight = new THREE.PointLight(
+        0xc6b69a,
+        12,
+        18
+      );
+
       warmLight.position.set(0, 4, -4);
       scene.add(warmLight);
 
@@ -528,23 +701,34 @@
       });
 
       const geometryList = [];
+
       const materialList = [
         chromeMaterial,
         darkChromeMaterial
       ];
 
       // Central polished core.
-      const coreGeometry = new THREE.SphereGeometry(0.48, 64, 48);
+      const coreGeometry = new THREE.SphereGeometry(
+        0.48,
+        64,
+        48
+      );
+
       geometryList.push(coreGeometry);
 
-      const core = new THREE.Mesh(coreGeometry, chromeMaterial);
+      const core = new THREE.Mesh(
+        coreGeometry,
+        chromeMaterial
+      );
+
       sculpture.add(core);
 
-      // Nine curved blades form the A2 liquid-metal silhouette.
+      // Nine curved blades.
       const bladeCount = 9;
 
       for (let i = 0; i < bladeCount; i++) {
-        const angle = (i / bladeCount) * Math.PI * 2;
+        const angle =
+          (i / bladeCount) * Math.PI * 2;
 
         const bladeGeometry = new THREE.TorusGeometry(
           0.95,
@@ -558,7 +742,9 @@
 
         const blade = new THREE.Mesh(
           bladeGeometry,
-          i % 2 === 0 ? chromeMaterial : darkChromeMaterial
+          i % 2 === 0
+            ? chromeMaterial
+            : darkChromeMaterial
         );
 
         blade.position.set(
@@ -621,12 +807,19 @@
       const particleGeometry = new THREE.BufferGeometry();
       geometryList.push(particleGeometry);
 
-      const positions = new Float32Array(particleCount * 3);
+      const positions = new Float32Array(
+        particleCount * 3
+      );
 
       for (let i = 0; i < particleCount; i++) {
-        positions[i * 3] = (Math.random() - 0.5) * 5.5;
-        positions[i * 3 + 1] = (Math.random() - 0.5) * 5.5;
-        positions[i * 3 + 2] = (Math.random() - 0.5) * 3;
+        positions[i * 3] =
+          (Math.random() - 0.5) * 5.5;
+
+        positions[i * 3 + 1] =
+          (Math.random() - 0.5) * 5.5;
+
+        positions[i * 3 + 2] =
+          (Math.random() - 0.5) * 3;
       }
 
       particleGeometry.setAttribute(
@@ -651,7 +844,10 @@
 
       scene.add(particles);
 
-      const pointer = { x: 0, y: 0 };
+      const pointer = {
+        x: 0,
+        y: 0
+      };
 
       if (!touchDevice) {
         window.addEventListener("mousemove", event => {
@@ -680,14 +876,21 @@
       let resizeObserver;
 
       if ("ResizeObserver" in window) {
-        resizeObserver = new ResizeObserver(resizeRenderer);
+        resizeObserver = new ResizeObserver(
+          resizeRenderer
+        );
+
         resizeObserver.observe(canvas);
       } else {
-        window.addEventListener("resize", resizeRenderer);
+        window.addEventListener(
+          "resize",
+          resizeRenderer
+        );
       }
 
       let animationFrame = null;
       let pageVisible = !document.hidden;
+
       const clock = new THREE.Clock();
 
       const baseScale = touchDevice ? 0.76 : 0.88;
@@ -722,6 +925,7 @@
 
         pageVisible = true;
         clock.start();
+
         animate();
       }
 
@@ -734,13 +938,16 @@
         }
       }
 
-      document.addEventListener("visibilitychange", () => {
-        if (document.hidden) {
-          stopAnimation();
-        } else {
-          startAnimation();
+      document.addEventListener(
+        "visibilitychange",
+        () => {
+          if (document.hidden) {
+            stopAnimation();
+          } else {
+            startAnimation();
+          }
         }
-      });
+      );
 
       // Gentle scroll response.
       if (gsapInstance && !reducedMotion) {
@@ -762,10 +969,16 @@
 
       window.addEventListener("pagehide", () => {
         stopAnimation();
+
         resizeObserver?.disconnect();
 
-        geometryList.forEach(geometry => geometry.dispose());
-        materialList.forEach(material => material.dispose());
+        geometryList.forEach(geometry => {
+          geometry.dispose();
+        });
+
+        materialList.forEach(material => {
+          material.dispose();
+        });
 
         renderer.dispose();
       }, { once: true });
@@ -784,14 +997,19 @@
 
   if (canvas) {
     if ("IntersectionObserver" in window) {
-      const observer = new IntersectionObserver(entries => {
-        if (entries.some(entry => entry.isIntersecting)) {
-          observer.disconnect();
-          initialiseThree();
+      const observer = new IntersectionObserver(
+        entries => {
+          if (
+            entries.some(entry => entry.isIntersecting)
+          ) {
+            observer.disconnect();
+            initialiseThree();
+          }
+        },
+        {
+          rootMargin: "250px"
         }
-      }, {
-        rootMargin: "250px"
-      });
+      );
 
       observer.observe(canvas);
     } else {
@@ -824,8 +1042,10 @@
     if (secretOverlay) return secretOverlay;
 
     secretOverlay = document.createElement("div");
+
     secretOverlay.className = "secret-archive";
     secretOverlay.id = "secretArchive";
+
     secretOverlay.setAttribute("aria-hidden", "true");
     secretOverlay.setAttribute("inert", "");
 
@@ -833,23 +1053,37 @@
       <div class="secret-flash" aria-hidden="true"></div>
 
       <div id="capriFlight" aria-hidden="true">
-        <canvas id="capriCanvas" width="384" height="256"></canvas>
+        <canvas
+          id="capriCanvas"
+          width="384"
+          height="256"
+        ></canvas>
       </div>
 
       <div class="secret-content">
-        <p class="secret-kicker">MYRLORE® / RESTRICTED ARCHIVE</p>
+        <p class="secret-kicker">
+          MYRLORE® / RESTRICTED ARCHIVE
+        </p>
 
         <h2 class="secret-title">
           Stay curious.
-          <span>YOU FOUND SOMETHING THAT WASN'T MEANT TO BE FOUND</span>
+          <span>
+            YOU FOUND SOMETHING THAT WASN'T MEANT TO BE FOUND
+          </span>
         </h2>
 
-        <button class="secret-return" id="secretClose" type="button">
+        <button
+          class="secret-return"
+          id="secretClose"
+          type="button"
+        >
           RETURN TO THE STUDIO
         </button>
       </div>
 
-      <div class="secret-corner">ARCHIVE ACCESS / 001</div>
+      <div class="secret-corner">
+        ARCHIVE ACCESS / 001
+      </div>
     `;
 
     body.appendChild(secretOverlay);
@@ -882,11 +1116,13 @@
     image.onload = () => {
       const columns = 4;
       const rows = 4;
+
       const frameWidth = image.width / columns;
       const frameHeight = image.height / rows;
 
       let frame = 0;
       let lastTime = 0;
+
       const frameDelay = 85;
 
       function renderFrame(time) {
@@ -927,7 +1163,9 @@
     };
 
     image.onerror = () => {
-      console.warn("MYRLORE: Capri sprite image could not be loaded.");
+      console.warn(
+        "MYRLORE: Capri sprite image could not be loaded."
+      );
     };
 
     image.src = "capri-spritesheet.png";
@@ -941,6 +1179,7 @@
     const overlay = createSecretArchive();
 
     overlay.classList.add("is-active");
+
     overlay.setAttribute("aria-hidden", "false");
     overlay.removeAttribute("inert");
 
@@ -988,6 +1227,7 @@
     secretActive = false;
 
     secretOverlay.classList.remove("is-active");
+
     secretOverlay.setAttribute("aria-hidden", "true");
     secretOverlay.setAttribute("inert", "");
 
@@ -1011,17 +1251,21 @@
       ? event.key.toLowerCase()
       : event.key;
 
-    const expected = konamiSequence[konamiProgress];
+    const expected =
+      konamiSequence[konamiProgress];
 
     if (key === expected) {
       konamiProgress++;
 
-      if (konamiProgress === konamiSequence.length) {
+      if (
+        konamiProgress === konamiSequence.length
+      ) {
         konamiProgress = 0;
         openSecretArchive();
       }
     } else {
-      konamiProgress = key === konamiSequence[0] ? 1 : 0;
+      konamiProgress =
+        key === konamiSequence[0] ? 1 : 0;
     }
   });
 
@@ -1034,6 +1278,8 @@
     menuPanel.setAttribute("inert", "");
   }
 
-  console.info("MYRLORE interaction system initialised.");
+  console.info(
+    "MYRLORE interaction system initialised."
+  );
 
 })();
