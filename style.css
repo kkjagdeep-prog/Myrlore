@@ -3688,3 +3688,92 @@ body {
 .service-details-inner {
   will-change: transform, opacity;
 }
+/* ==========================================
+   MYRLORE — EDITORIAL SERVICE ACCORDION
+========================================== */
+
+.service-list {
+  border-top: 1px solid rgba(235, 232, 222, 0.16);
+}
+
+.service-item {
+  position: relative;
+  border: 0 !important;
+  border-bottom: 1px solid rgba(235, 232, 222, 0.16) !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  overflow: hidden;
+  transition: background 0.6s ease;
+}
+
+/* Remove the card-like appearance */
+.service-item.is-open,
+.service-item.is-active {
+  background: rgba(255, 255, 255, 0.018) !important;
+}
+
+/* Service heading */
+.service-trigger {
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  padding-top: 38px;
+  padding-bottom: 38px;
+}
+
+/* Expanded details */
+.service-details {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.65s ease;
+}
+
+.service-item.is-open .service-details {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.service-details-inner {
+  min-height: 0;
+  overflow: hidden;
+  padding-top: 0;
+  padding-bottom: 0;
+  transition:
+    padding 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.service-item.is-open .service-details-inner {
+  padding-top: 24px;
+  padding-bottom: 54px;
+}
+
+/* More space between the two detail columns */
+.service-detail-columns {
+  column-gap: 9%;
+  row-gap: 36px;
+}
+
+/* Subtle arrow interaction */
+.service-arrow {
+  transition:
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    background 0.5s ease,
+    color 0.5s ease;
+}
+
+.service-item.is-open .service-arrow {
+  transform: rotate(90deg);
+}
+
+/* Reduced motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .service-item,
+  .service-details,
+  .service-details-inner,
+  .service-arrow {
+    transition: none !important;
+  }
+}
