@@ -2997,6 +2997,16 @@ p {
 
 .studio-layout {
   display: grid;
+/* =====================================================
+   MYRLORE — EDITORIAL TYPOGRAPHY & SPACING
+   REFINED MOTION EDITION
+===================================================== */
+
+/* STUDIO
+===================================================== */
+
+.studio-layout {
+  display: grid;
   grid-template-columns: 1.15fr .85fr;
   align-items: center;
   gap: 9%;
@@ -3041,6 +3051,14 @@ p {
   font-size: 9px;
   line-height: 1.8;
   letter-spacing: .16em;
+  transition:
+    opacity .2s ease,
+    letter-spacing .25s ease;
+}
+
+.text-link:hover {
+  opacity: .7;
+  letter-spacing: .2em;
 }
 
 .studio-bottom {
@@ -3079,13 +3097,15 @@ p {
   border-bottom: 1px solid var(--editorial-line) !important;
   border-radius: 0 !important;
   background: transparent !important;
-  transition: background .6s ease;
+  transition: background-color .22s ease;
 }
 
 .service-item.is-open,
 .service-item.is-active {
   background: rgba(255, 255, 255, .018) !important;
 }
+
+/* Service trigger */
 
 .service-trigger {
   display: grid;
@@ -3097,6 +3117,9 @@ p {
   border: 0 !important;
   border-radius: 0 !important;
   background: transparent !important;
+  transition:
+    color .2s ease,
+    padding .25s ease;
 }
 
 .service-num {
@@ -3117,6 +3140,11 @@ p {
   font-size: clamp(27px, 3.3vw, 44px);
   line-height: 1.2;
   letter-spacing: -.075em;
+  transition: opacity .2s ease;
+}
+
+.service-trigger:hover .service-title {
+  opacity: .72;
 }
 
 .service-summary {
@@ -3127,54 +3155,60 @@ p {
   letter-spacing: .015em;
 }
 
+/* Arrow */
+
 .service-arrow {
   width: 34px;
   height: 34px;
   transition:
-    transform .7s cubic-bezier(.22, 1, .36, 1),
-    background .5s ease,
-    color .5s ease;
+    transform .28s cubic-bezier(.2, .75, .25, 1),
+    opacity .2s ease,
+    color .2s ease;
 }
 
 .service-item.is-open .service-arrow {
   transform: rotate(90deg);
 }
 
-/* Accordion animation — single animation system */
+/* Accordion */
 
 .service-details {
   display: grid;
   grid-template-rows: 0fr;
-  height: auto;
-  overflow: hidden;
   opacity: 0;
+  visibility: hidden;
   transition:
-    grid-template-rows .9s cubic-bezier(.22, 1, .36, 1),
-    opacity .65s ease;
+    grid-template-rows .34s cubic-bezier(.2, .75, .25, 1),
+    opacity .2s ease,
+    visibility 0s linear .34s;
 }
 
 .service-item.is-open .service-details {
   grid-template-rows: 1fr;
   opacity: 1;
+  visibility: visible;
+  transition:
+    grid-template-rows .34s cubic-bezier(.2, .75, .25, 1),
+    opacity .2s ease,
+    visibility 0s;
 }
 
 .service-details-inner {
   min-height: 0;
   overflow: hidden;
   padding: 0 7% 0 8%;
-  will-change: transform, opacity;
   transition:
-    padding .9s cubic-bezier(.22, 1, .36, 1);
+    padding .3s cubic-bezier(.2, .75, .25, 1);
 }
 
 .service-item.is-open .service-details-inner {
-  padding-top: 24px;
-  padding-bottom: 54px;
+  padding-top: 18px;
+  padding-bottom: 42px;
 }
 
 .service-description {
   max-width: 590px;
-  padding: 5px 0 38px;
+  padding: 5px 0 30px;
   color: var(--editorial-muted);
   font-size: 14px;
   line-height: 2.15;
@@ -3184,12 +3218,12 @@ p {
 .service-detail-columns {
   display: grid;
   column-gap: 9%;
-  row-gap: 36px;
-  padding-top: 32px;
+  row-gap: 30px;
+  padding-top: 25px;
 }
 
 .service-detail-label {
-  margin-bottom: 23px;
+  margin-bottom: 20px;
   font-size: 9px;
   line-height: 1.8;
   letter-spacing: .16em;
@@ -3198,7 +3232,7 @@ p {
 .service-detail-columns ul {
   display: flex;
   flex-direction: column;
-  gap: 15px;
+  gap: 13px;
 }
 
 .service-detail-columns li,
@@ -3338,6 +3372,14 @@ p {
   font-size: clamp(21px, 3vw, 37px);
   line-height: 1.5;
   letter-spacing: -.06em;
+  transition:
+    opacity .2s ease,
+    gap .25s ease;
+}
+
+.contact-email:hover {
+  opacity: .7;
+  gap: 36px;
 }
 
 .contact-bottom {
@@ -3383,6 +3425,11 @@ p {
   font-size: 8px;
   line-height: 1.8;
   letter-spacing: .16em;
+  transition: opacity .2s ease;
+}
+
+.footer-links a:hover {
+  opacity: .55;
 }
 
 .footer-bottom {
@@ -3433,6 +3480,14 @@ p {
 
   .services-heading {
     font-size: clamp(70px, 11vw, 105px);
+  }
+
+  .service-trigger {
+    min-height: 120px;
+  }
+
+  .service-item.is-open .service-details-inner {
+    padding-bottom: 36px;
   }
 
   .manifesto-heading {
@@ -3619,8 +3674,8 @@ p {
   }
 
   .service-item.is-open .service-details-inner {
-    padding-top: 18px;
-    padding-bottom: 35px;
+    padding-top: 16px;
+    padding-bottom: 30px;
   }
 
   .service-description {
@@ -3631,8 +3686,8 @@ p {
 
   .service-detail-columns {
     grid-template-columns: 1fr;
-    gap: 30px;
-    padding-top: 25px;
+    gap: 25px;
+    padding-top: 22px;
   }
 
   .service-detail-label {
@@ -3807,16 +3862,17 @@ p {
 ===================================================== */
 
 @media (prefers-reduced-motion: reduce) {
-  .reveal {
-    opacity: 1;
-    transform: none;
-    transition: none !important;
-  }
-
+  .reveal,
   .service-item,
+  .service-trigger,
   .service-details,
   .service-details-inner,
-  .service-arrow {
+  .service-arrow,
+  .text-link,
+  .contact-email,
+  .footer-links a {
+    opacity: 1;
+    transform: none;
     transition: none !important;
   }
 }
