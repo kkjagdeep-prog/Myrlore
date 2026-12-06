@@ -3677,3 +3677,14 @@ body {
     transition: none !important;
   }
 }
+.service-details {
+  display: block;
+  height: 0;
+  overflow: hidden;
+  opacity: 0;
+  will-change: height, opacity;
+}
+
+.service-details-inner {
+  will-change: transform, opacity;
+}
