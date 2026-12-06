@@ -2862,21 +2862,33 @@ body {
 
 /* =====================================================
    MYRLORE — EDITORIAL TYPOGRAPHY & SPACING REDESIGN
-   December 2026
+   DECEMBER 2026
 ===================================================== */
 
 :root {
   --section-space: clamp(110px, 13vw, 180px);
   --copy-width: 430px;
   --editorial-gap: clamp(35px, 5vw, 75px);
+
+  --editorial-text: #eeede8;
+  --editorial-muted: #a09f9a;
+  --editorial-line: rgba(235, 232, 222, .16);
+  --editorial-silver: #c8c9c7;
 }
 
-/* GLOBAL TYPOGRAPHY */
+/* =====================================================
+   GLOBAL TYPOGRAPHY
+===================================================== */
 
 body {
   font-size: 14px;
-  line-height: 1.8;
+  line-height: 1.85;
   letter-spacing: -.012em;
+  color: var(--editorial-text);
+}
+
+p {
+  text-wrap: pretty;
 }
 
 .section-pad {
@@ -2891,7 +2903,7 @@ body {
 .section-aside,
 .manifesto-index {
   font-size: 9px;
-  line-height: 1.6;
+  line-height: 1.7;
   letter-spacing: .16em;
 }
 
@@ -2899,7 +2911,7 @@ body {
   transform: translateY(32px);
   transition:
     opacity .9s ease,
-    transform .9s cubic-bezier(.2,.7,.2,1);
+    transform .9s cubic-bezier(.2, .7, .2, 1);
 }
 
 .reveal.is-visible {
@@ -2907,7 +2919,9 @@ body {
   transform: translateY(0);
 }
 
-/* HERO */
+/* =====================================================
+   HERO
+===================================================== */
 
 .hero {
   padding-top: 150px;
@@ -2920,17 +2934,20 @@ body {
 .eyebrow {
   margin-bottom: 48px;
   font-size: 9px;
+  line-height: 1.9;
   letter-spacing: .17em;
-  line-height: 1.8;
 }
 
 .hero h1 {
   font-size: clamp(78px, 10vw, 148px);
-  line-height: .91;
+  line-height: .93;
   letter-spacing: -.105em;
+  text-wrap: balance;
 }
 
 .hero-bottom {
+  display: flex;
+  align-items: center;
   margin-top: 58px;
   gap: 28px;
 }
@@ -2950,10 +2967,13 @@ body {
 .hero-footer {
   padding-top: 25px;
   font-size: 8px;
+  line-height: 1.8;
   letter-spacing: .16em;
 }
 
-/* MARQUEE */
+/* =====================================================
+   INTRO MARQUEE
+===================================================== */
 
 .intro-band {
   padding: 25px 0;
@@ -2962,10 +2982,13 @@ body {
 .intro-track {
   gap: 58px;
   font-size: 10px;
+  line-height: 1.8;
   letter-spacing: .17em;
 }
 
-/* STUDIO */
+/* =====================================================
+   STUDIO
+===================================================== */
 
 .studio {
   padding-top: var(--section-space);
@@ -2973,6 +2996,7 @@ body {
 }
 
 .studio-layout {
+  display: grid;
   grid-template-columns: 1.15fr .85fr;
   align-items: center;
   gap: 9%;
@@ -2980,10 +3004,11 @@ body {
 }
 
 .studio-heading {
-  font-size: clamp(68px, 8.8vw, 132px);
-  line-height: .94;
-  letter-spacing: -.095em;
   max-width: 760px;
+  font-size: clamp(68px, 8.8vw, 132px);
+  line-height: .96;
+  letter-spacing: -.095em;
+  text-wrap: balance;
 }
 
 .studio-description {
@@ -2994,35 +3019,40 @@ body {
 
 .large-copy {
   max-width: 390px;
-  margin-bottom: 30px;
+  margin-bottom: 32px;
   font-size: clamp(25px, 2.5vw, 34px);
-  line-height: 1.35;
+  line-height: 1.4;
   letter-spacing: -.055em;
   font-weight: 500;
 }
 
 .studio-description > p:not(.large-copy) {
   max-width: 390px;
-  color: #a09f9a;
+  color: var(--editorial-muted);
   font-size: 13px;
-  line-height: 2.15;
+  line-height: 2.2;
   letter-spacing: -.005em;
 }
 
 .text-link {
+  display: inline-flex;
   margin-top: 42px;
   padding-bottom: 13px;
   font-size: 9px;
+  line-height: 1.8;
   letter-spacing: .16em;
 }
 
 .studio-bottom {
   padding-top: 24px;
   font-size: 8px;
+  line-height: 1.8;
   letter-spacing: .15em;
 }
 
-/* SERVICES */
+/* =====================================================
+   SERVICES
+===================================================== */
 
 .services {
   padding-top: var(--section-space);
@@ -3032,99 +3062,169 @@ body {
 .services-heading {
   padding: 115px 0 95px;
   font-size: clamp(70px, 9.2vw, 132px);
-  line-height: .94;
+  line-height: .96;
   letter-spacing: -.105em;
+  text-wrap: balance;
 }
 
 .service-list {
   margin-top: 5px;
+  border-top: 1px solid var(--editorial-line);
 }
 
 .service-item {
-  transition: background .4s ease;
+  position: relative;
+  overflow: hidden;
+  border: 0 !important;
+  border-bottom: 1px solid var(--editorial-line) !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  transition: background .6s ease;
+}
+
+.service-item.is-open,
+.service-item.is-active {
+  background: rgba(255, 255, 255, .018) !important;
 }
 
 .service-trigger {
-  min-height: 135px;
-  padding: 32px 0;
+  display: grid;
   grid-template-columns: 8% 1fr 36px;
+  align-items: center;
   gap: 25px;
+  min-height: 135px;
+  padding: 38px 0;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
 }
 
 .service-num {
   align-self: start;
   padding-top: 9px;
   font-size: 10px;
+  line-height: 1.8;
   letter-spacing: .12em;
 }
 
 .service-main {
+  display: flex;
+  flex-direction: column;
   gap: 12px;
 }
 
 .service-title {
   font-size: clamp(27px, 3.3vw, 44px);
-  line-height: 1.15;
+  line-height: 1.2;
   letter-spacing: -.075em;
 }
 
 .service-summary {
   max-width: 450px;
+  color: var(--editorial-muted);
   font-size: 11px;
-  line-height: 1.9;
+  line-height: 1.95;
   letter-spacing: .015em;
 }
 
 .service-arrow {
   width: 34px;
   height: 34px;
+  transition:
+    transform .7s cubic-bezier(.22, 1, .36, 1),
+    background .5s ease,
+    color .5s ease;
+}
+
+.service-item.is-open .service-arrow {
+  transform: rotate(90deg);
+}
+
+/* Accordion animation — single animation system */
+
+.service-details {
+  display: grid;
+  grid-template-rows: 0fr;
+  height: auto;
+  overflow: hidden;
+  opacity: 0;
+  transition:
+    grid-template-rows .9s cubic-bezier(.22, 1, .36, 1),
+    opacity .65s ease;
+}
+
+.service-item.is-open .service-details {
+  grid-template-rows: 1fr;
+  opacity: 1;
 }
 
 .service-details-inner {
-  padding: 8px 7% 55px 8%;
+  min-height: 0;
+  overflow: hidden;
+  padding: 0 7% 0 8%;
+  will-change: transform, opacity;
+  transition:
+    padding .9s cubic-bezier(.22, 1, .36, 1);
+}
+
+.service-item.is-open .service-details-inner {
+  padding-top: 24px;
+  padding-bottom: 54px;
 }
 
 .service-description {
   max-width: 590px;
   padding: 5px 0 38px;
+  color: var(--editorial-muted);
   font-size: 14px;
-  line-height: 2.1;
+  line-height: 2.15;
   letter-spacing: -.01em;
 }
 
 .service-detail-columns {
-  gap: 55px;
+  display: grid;
+  column-gap: 9%;
+  row-gap: 36px;
   padding-top: 32px;
 }
 
 .service-detail-label {
   margin-bottom: 23px;
   font-size: 9px;
+  line-height: 1.8;
   letter-spacing: .16em;
 }
 
 .service-detail-columns ul {
+  display: flex;
+  flex-direction: column;
   gap: 15px;
 }
 
 .service-detail-columns li,
 .service-detail-columns p {
+  color: var(--editorial-muted);
   font-size: 12px;
-  line-height: 1.9;
+  line-height: 2;
 }
 
 .services-footer {
+  display: flex;
+  align-items: center;
   padding-top: 48px;
   gap: 40px;
 }
 
 .services-footer p {
   max-width: 420px;
+  color: var(--editorial-muted);
   font-size: 12px;
-  line-height: 2.1;
+  line-height: 2.15;
 }
 
-/* MANIFESTO */
+/* =====================================================
+   MANIFESTO
+===================================================== */
 
 .manifesto {
   min-height: auto;
@@ -3143,13 +3243,16 @@ body {
 .manifesto-eyebrow {
   margin-bottom: 45px;
   font-size: 9px;
+  line-height: 1.9;
   letter-spacing: .18em;
 }
 
 .manifesto-heading {
+  display: flex;
+  flex-direction: column;
   gap: .065em;
   font-size: clamp(50px, 8.2vw, 120px);
-  line-height: .98;
+  line-height: 1.02;
   letter-spacing: -.095em;
 }
 
@@ -3158,23 +3261,26 @@ body {
 }
 
 .manifesto-statement {
+  display: grid;
+  grid-template-columns: .7fr 1.3fr;
   max-width: 800px;
   margin-top: clamp(90px, 11vw, 145px);
   padding-top: 30px;
-  grid-template-columns: .7fr 1.3fr;
   gap: 45px;
 }
 
 .manifesto-statement-label {
   padding-top: 12px;
   font-size: 9px;
+  line-height: 1.8;
   letter-spacing: .15em;
 }
 
 .manifesto-statement p {
   font-size: clamp(27px, 3.5vw, 45px);
-  line-height: 1.35;
+  line-height: 1.4;
   letter-spacing: -.06em;
+  text-wrap: balance;
 }
 
 .manifesto-description {
@@ -3183,18 +3289,22 @@ body {
 }
 
 .manifesto-description p {
+  color: var(--editorial-muted);
   font-size: 13px;
-  line-height: 2.1;
+  line-height: 2.2;
   letter-spacing: -.005em;
 }
 
 .manifesto-bottom {
   padding-top: 24px;
   font-size: 8px;
+  line-height: 1.8;
   letter-spacing: .15em;
 }
 
-/* CONTACT */
+/* =====================================================
+   CONTACT
+===================================================== */
 
 .contact {
   padding-top: 115px;
@@ -3208,36 +3318,45 @@ body {
 .contact-content .eyebrow {
   margin-bottom: 0;
   font-size: 9px;
+  line-height: 1.9;
   letter-spacing: .17em;
 }
 
 .contact-heading {
   margin: 55px 0 90px;
   font-size: clamp(76px, 11.8vw, 168px);
-  line-height: .94;
+  line-height: .97;
   letter-spacing: -.105em;
+  text-wrap: balance;
 }
 
 .contact-email {
+  display: inline-flex;
+  align-items: center;
   gap: 28px;
   padding-bottom: 18px;
   font-size: clamp(21px, 3vw, 37px);
+  line-height: 1.5;
   letter-spacing: -.06em;
 }
 
 .contact-bottom {
   padding-top: 24px;
   font-size: 8px;
+  line-height: 1.8;
   letter-spacing: .15em;
 }
 
-/* FOOTER */
+/* =====================================================
+   FOOTER
+===================================================== */
 
 .site-footer {
   padding: 75px 8% 30px;
 }
 
 .footer-main {
+  display: grid;
   grid-template-columns: 1fr 1fr 1fr;
   gap: 50px;
   padding-bottom: 75px;
@@ -3245,6 +3364,7 @@ body {
 
 .footer-logo {
   font-size: 30px;
+  line-height: 1.2;
 }
 
 .footer-motto {
@@ -3254,21 +3374,27 @@ body {
 }
 
 .footer-links {
+  display: flex;
+  flex-wrap: wrap;
   gap: 18px 25px;
 }
 
 .footer-links a {
   font-size: 8px;
+  line-height: 1.8;
   letter-spacing: .16em;
 }
 
 .footer-bottom {
   padding-top: 24px;
   font-size: 8px;
+  line-height: 1.8;
   letter-spacing: .14em;
 }
 
-/* TABLET */
+/* =====================================================
+   TABLET
+===================================================== */
 
 @media (max-width: 900px) {
 
@@ -3318,7 +3444,9 @@ body {
   }
 }
 
-/* MOBILE */
+/* =====================================================
+   MOBILE
+===================================================== */
 
 @media (max-width: 600px) {
 
@@ -3368,7 +3496,7 @@ body {
 
   .hero h1 {
     font-size: clamp(72px, 17vw, 103px);
-    line-height: .94;
+    line-height: .96;
   }
 
   .hero-bottom {
@@ -3380,7 +3508,7 @@ body {
   .hero-bottom p {
     max-width: 245px;
     font-size: 11px;
-    line-height: 2;
+    line-height: 2.05;
   }
 
   .round-link {
@@ -3413,7 +3541,7 @@ body {
 
   .studio-heading {
     font-size: clamp(64px, 14vw, 85px);
-    line-height: .98;
+    line-height: 1;
     letter-spacing: -.09em;
   }
 
@@ -3426,12 +3554,12 @@ body {
     max-width: 330px;
     margin-bottom: 24px;
     font-size: 25px;
-    line-height: 1.4;
+    line-height: 1.45;
   }
 
   .studio-description > p:not(.large-copy) {
     font-size: 12px;
-    line-height: 2.1;
+    line-height: 2.15;
   }
 
   .text-link {
@@ -3450,7 +3578,7 @@ body {
   .services-heading {
     padding: 75px 0 65px;
     font-size: clamp(58px, 14vw, 82px);
-    line-height: .98;
+    line-height: 1;
   }
 
   .service-trigger {
@@ -3471,12 +3599,12 @@ body {
 
   .service-title {
     font-size: clamp(23px, 6.3vw, 29px);
-    line-height: 1.2;
+    line-height: 1.25;
   }
 
   .service-summary {
     font-size: 9px;
-    line-height: 1.8;
+    line-height: 1.9;
   }
 
   .service-arrow {
@@ -3486,13 +3614,19 @@ body {
   }
 
   .service-details-inner {
-    padding: 0 0 35px 39px;
+    padding-right: 0;
+    padding-left: 39px;
+  }
+
+  .service-item.is-open .service-details-inner {
+    padding-top: 18px;
+    padding-bottom: 35px;
   }
 
   .service-description {
     padding: 8px 0 25px;
     font-size: 12px;
-    line-height: 2;
+    line-height: 2.1;
   }
 
   .service-detail-columns {
@@ -3513,7 +3647,7 @@ body {
   .service-detail-columns li,
   .service-detail-columns p {
     font-size: 11px;
-    line-height: 1.9;
+    line-height: 2;
   }
 
   .services-footer {
@@ -3523,7 +3657,7 @@ body {
 
   .services-footer p {
     font-size: 11px;
-    line-height: 2;
+    line-height: 2.1;
   }
 
   /* MANIFESTO */
@@ -3547,7 +3681,7 @@ body {
   .manifesto-heading {
     gap: 9px;
     font-size: clamp(34px, 9.2vw, 53px);
-    line-height: 1.08;
+    line-height: 1.12;
     letter-spacing: -.085em;
   }
 
@@ -3569,7 +3703,7 @@ body {
 
   .manifesto-statement p {
     font-size: clamp(25px, 7vw, 32px);
-    line-height: 1.4;
+    line-height: 1.45;
   }
 
   .manifesto-description {
@@ -3579,14 +3713,14 @@ body {
 
   .manifesto-description p {
     font-size: 11px;
-    line-height: 2.1;
+    line-height: 2.15;
   }
 
   .manifesto-bottom {
     flex-wrap: wrap;
     gap: 12px 20px;
     font-size: 6px;
-    line-height: 1.8;
+    line-height: 1.9;
   }
 
   /* CONTACT */
@@ -3608,7 +3742,7 @@ body {
   .contact-heading {
     margin: 42px 0 65px;
     font-size: clamp(65px, 15.5vw, 92px);
-    line-height: .98;
+    line-height: 1;
     letter-spacing: -.095em;
   }
 
@@ -3623,7 +3757,7 @@ body {
     gap: 10px;
     padding-top: 18px;
     font-size: 7px;
-    line-height: 1.8;
+    line-height: 1.9;
   }
 
   /* FOOTER */
@@ -3644,7 +3778,7 @@ body {
 
   .footer-motto {
     font-size: 8px;
-    line-height: 2;
+    line-height: 2.1;
   }
 
   .footer-links {
@@ -3668,7 +3802,9 @@ body {
   }
 }
 
-/* ACCESSIBILITY */
+/* =====================================================
+   ACCESSIBILITY
+===================================================== */
 
 @media (prefers-reduced-motion: reduce) {
   .reveal {
@@ -3676,100 +3812,7 @@ body {
     transform: none;
     transition: none !important;
   }
-}
-.service-details {
-  display: block;
-  height: 0;
-  overflow: hidden;
-  opacity: 0;
-  will-change: height, opacity;
-}
 
-.service-details-inner {
-  will-change: transform, opacity;
-}
-/* ==========================================
-   MYRLORE — EDITORIAL SERVICE ACCORDION
-========================================== */
-
-.service-list {
-  border-top: 1px solid rgba(235, 232, 222, 0.16);
-}
-
-.service-item {
-  position: relative;
-  border: 0 !important;
-  border-bottom: 1px solid rgba(235, 232, 222, 0.16) !important;
-  border-radius: 0 !important;
-  background: transparent !important;
-  overflow: hidden;
-  transition: background 0.6s ease;
-}
-
-/* Remove the card-like appearance */
-.service-item.is-open,
-.service-item.is-active {
-  background: rgba(255, 255, 255, 0.018) !important;
-}
-
-/* Service heading */
-.service-trigger {
-  border: 0 !important;
-  border-radius: 0 !important;
-  background: transparent !important;
-  padding-top: 38px;
-  padding-bottom: 38px;
-}
-
-/* Expanded details */
-.service-details {
-  display: grid;
-  grid-template-rows: 0fr;
-  opacity: 0;
-  transition:
-    grid-template-rows 0.9s cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 0.65s ease;
-}
-
-.service-item.is-open .service-details {
-  grid-template-rows: 1fr;
-  opacity: 1;
-}
-
-.service-details-inner {
-  min-height: 0;
-  overflow: hidden;
-  padding-top: 0;
-  padding-bottom: 0;
-  transition:
-    padding 0.9s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.service-item.is-open .service-details-inner {
-  padding-top: 24px;
-  padding-bottom: 54px;
-}
-
-/* More space between the two detail columns */
-.service-detail-columns {
-  column-gap: 9%;
-  row-gap: 36px;
-}
-
-/* Subtle arrow interaction */
-.service-arrow {
-  transition:
-    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1),
-    background 0.5s ease,
-    color 0.5s ease;
-}
-
-.service-item.is-open .service-arrow {
-  transform: rotate(90deg);
-}
-
-/* Reduced motion accessibility */
-@media (prefers-reduced-motion: reduce) {
   .service-item,
   .service-details,
   .service-details-inner,
