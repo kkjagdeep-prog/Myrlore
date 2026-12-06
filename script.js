@@ -1,3 +1,4 @@
+
 /* ==========================================
    MYRLORE® — MAIN INTERACTION SYSTEM
    A2 CHROME SCULPTURE · GSAP · UI
@@ -237,9 +238,49 @@
 
   /* ==========================================
      SERVICES ACCORDION
+     SMOOTH OPEN / CLOSE
   ========================================== */
 
   const serviceItems = $$(".service-item");
+
+  function setServiceState(item, shouldOpen) {
+    const trigger = $(".service-trigger", item);
+    const panel = $(".service-details", item);
+
+    if (!trigger || !panel) return;
+
+    item.classList.toggle("is-open", shouldOpen);
+    item.classList.toggle("is-active", shouldOpen);
+
+    trigger.setAttribute(
+      "aria-expanded",
+      shouldOpen ? "true" : "false"
+    );
+
+    panel.setAttribute(
+      "aria-hidden",
+      shouldOpen ? "false" : "true"
+    );
+
+    /*
+      Keep the panel in the document while it animates.
+      The CSS grid transition controls its height.
+    */
+    panel.hidden = false;
+
+    if (shouldOpen) {
+      panel.removeAttribute("inert");
+    } else {
+      panel.setAttribute("inert", "");
+    }
+  }
+
+  function closeAllServices(exceptItem = null) {
+    serviceItems.forEach(item => {
+      if (item === exceptItem) return;
+      setServiceState(item, false);
+    });
+  }
 
   serviceItems.forEach(item => {
     const trigger = $(".service-trigger", item);
@@ -250,33 +291,25 @@
     const initiallyOpen =
       trigger.getAttribute("aria-expanded") === "true";
 
-    panel.hidden = !initiallyOpen;
+    /*
+      Do not use the hidden attribute for the accordion.
+      It prevents the closing animation from being visible.
+    */
+    panel.hidden = false;
 
-    item.classList.toggle("is-open", initiallyOpen);
-    item.classList.toggle("is-active", initiallyOpen);
+    setServiceState(item, initiallyOpen);
 
     trigger.addEventListener("click", () => {
       const isOpen =
-        trigger.getAttribute("aria-expanded") === "true";
+        item.classList.contains("is-open");
 
-      serviceItems.forEach(otherItem => {
-        const otherTrigger = $(".service-trigger", otherItem);
-        const otherPanel = $(".service-details", otherItem);
-
-        if (!otherTrigger || !otherPanel) return;
-
-        otherTrigger.setAttribute("aria-expanded", "false");
-        otherPanel.hidden = true;
-
-        otherItem.classList.remove("is-open", "is-active");
-      });
-
-      if (!isOpen) {
-        trigger.setAttribute("aria-expanded", "true");
-        panel.hidden = false;
-
-        item.classList.add("is-open", "is-active");
+      if (isOpen) {
+        setServiceState(item, false);
+        return;
       }
+
+      closeAllServices(item);
+      setServiceState(item, true);
     });
   });
 
