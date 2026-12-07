@@ -2,7 +2,7 @@
 /* ==========================================
    MYRLORE® — MAIN INTERACTION SYSTEM
    A2 CHROME SCULPTURE · GSAP · UI
-   CINEMATIC SERVICES ACCORDION
+   FAST EDITORIAL SERVICES ACCORDION
    CAPRI CINEMATIC SECRET ARCHIVE
 ========================================== */
 
@@ -196,7 +196,7 @@
         {
           y: 0,
           opacity: 1,
-          duration: 1,
+          duration: 0.7,
           ease: "power3.out",
           clearProps: "transform",
           scrollTrigger: ScrollTriggerPlugin
@@ -219,14 +219,14 @@
       gsapInstance.fromTo(
         heroCopy,
         {
-          y: 35,
+          y: 30,
           opacity: 0
         },
         {
           y: 0,
           opacity: 1,
-          duration: 1.2,
-          delay: 0.3,
+          duration: 0.85,
+          delay: 0.2,
           ease: "power3.out",
           clearProps: "transform"
         }
@@ -242,7 +242,8 @@
 
   /* ==========================================
      SERVICES ACCORDION
-     SLOW CINEMATIC OPEN / CLOSE
+     FAST CSS-DRIVEN INTERACTION
+     NO GSAP HEIGHT ANIMATION
   ========================================== */
 
   const serviceItems = $$(".service-item");
@@ -250,14 +251,12 @@
   function getServiceElements(item) {
     return {
       trigger: $(".service-trigger", item),
-      panel: $(".service-details", item),
-      inner: $(".service-details-inner", item)
+      panel: $(".service-details", item)
     };
   }
 
   function setServiceState(item, shouldOpen) {
-    const { trigger, panel, inner } =
-      getServiceElements(item);
+    const { trigger, panel } = getServiceElements(item);
 
     if (!trigger || !panel) return;
 
@@ -286,109 +285,6 @@
     } else {
       panel.setAttribute("inert", "");
     }
-
-    if (!gsapInstance || reducedMotion) {
-      panel.style.height = shouldOpen ? "auto" : "0px";
-      panel.style.opacity = shouldOpen ? "1" : "0";
-
-      if (inner) {
-        inner.style.opacity = shouldOpen ? "1" : "0";
-        inner.style.transform = shouldOpen
-          ? "translateY(0)"
-          : "translateY(18px)";
-      }
-
-      return;
-    }
-
-    gsapInstance.killTweensOf(panel);
-
-    if (inner) {
-      gsapInstance.killTweensOf(inner);
-    }
-
-    if (shouldOpen) {
-      // Measure the complete natural content height.
-      gsapInstance.set(panel, {
-        height: "auto",
-        opacity: 1,
-        overflow: "hidden"
-      });
-
-      const fullHeight = panel.scrollHeight;
-
-      // Reset to closed before beginning the animation.
-      gsapInstance.set(panel, {
-        height: 0,
-        opacity: 0
-      });
-
-      if (inner) {
-        gsapInstance.set(inner, {
-          y: 24,
-          opacity: 0
-        });
-      }
-
-      // Gradually unfold the panel.
-      const timeline = gsapInstance.timeline();
-
-      timeline.to(panel, {
-        height: fullHeight,
-        opacity: 1,
-        duration: 1.25,
-        ease: "power3.inOut"
-      });
-
-      // Reveal the contents slightly after the panel begins opening.
-      if (inner) {
-        timeline.to(inner, {
-          y: 0,
-          opacity: 1,
-          duration: 0.9,
-          ease: "power3.out"
-        }, "-=0.65");
-      }
-
-      timeline.set(panel, {
-        height: "auto",
-        overflow: "visible"
-      });
-
-    } else {
-      // Capture the current height before closing.
-      const currentHeight = panel.getBoundingClientRect().height;
-
-      gsapInstance.set(panel, {
-        height: currentHeight,
-        overflow: "hidden"
-      });
-
-      const timeline = gsapInstance.timeline({
-        onComplete: () => {
-          panel.style.height = "0px";
-          panel.style.opacity = "0";
-        }
-      });
-
-      // Fade the content first.
-      if (inner) {
-        timeline.to(inner, {
-          y: 14,
-          opacity: 0,
-          duration: 0.32,
-          ease: "power2.in"
-        });
-      }
-
-      // Then fold the complete panel closed.
-      timeline.to(panel, {
-        height: 0,
-        opacity: 0,
-        duration: 0.85,
-        ease: "power3.inOut"
-      }, inner ? "-=0.05" : 0);
-    }
   }
 
   function closeAllServices(exceptItem = null) {
@@ -402,8 +298,7 @@
   }
 
   serviceItems.forEach(item => {
-    const { trigger, panel, inner } =
-      getServiceElements(item);
+    const { trigger, panel } = getServiceElements(item);
 
     if (!trigger || !panel) return;
 
@@ -415,16 +310,10 @@
     if (initiallyOpen) {
       item.classList.add("is-open", "is-active");
 
+      trigger.setAttribute("aria-expanded", "true");
+
       panel.setAttribute("aria-hidden", "false");
       panel.removeAttribute("inert");
-
-      panel.style.height = "auto";
-      panel.style.opacity = "1";
-
-      if (inner) {
-        inner.style.opacity = "1";
-        inner.style.transform = "none";
-      }
     } else {
       item.classList.remove("is-open", "is-active");
 
@@ -432,14 +321,6 @@
 
       panel.setAttribute("aria-hidden", "true");
       panel.setAttribute("inert", "");
-
-      panel.style.height = "0px";
-      panel.style.opacity = "0";
-
-      if (inner) {
-        inner.style.opacity = "0";
-        inner.style.transform = "translateY(24px)";
-      }
     }
 
     trigger.addEventListener("click", () => {
@@ -448,11 +329,10 @@
 
       if (isOpen) {
         setServiceState(item, false);
-        return;
+      } else {
+        closeAllServices(item);
+        setServiceState(item, true);
       }
-
-      closeAllServices(item);
-      setServiceState(item, true);
     });
   });
 
@@ -540,7 +420,7 @@
       if (transitionCurtain) {
         timeline.to(transitionCurtain, {
           scaleY: 1,
-          duration: 0.65,
+          duration: 0.5,
           ease: "power4.inOut",
           transformOrigin: "bottom center"
         });
@@ -1197,8 +1077,8 @@
         {
           opacity: 1,
           y: 0,
-          duration: 1,
-          delay: 0.5,
+          duration: 0.7,
+          delay: 0.3,
           ease: "power3.out"
         }
       );
@@ -1214,7 +1094,7 @@
           opacity: 1,
           scale: 1,
           rotation: 0,
-          duration: 1.2,
+          duration: 0.85,
           ease: "power3.out"
         }
       );
