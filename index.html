@@ -36,11 +36,152 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-  <!-- MYRLORE TYPOGRAPHY -->
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- MYRLORE EDITORIAL TYPOGRAPHY -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  >
 
   <!-- MAIN STYLESHEET -->
-  <link rel="stylesheet" href="./style.css?v=20261207">
+  <link rel="stylesheet" href="./style.css?v=20261207-type01">
+
+  <!-- MYRLORE TYPOGRAPHY OVERRIDES -->
+  <style>
+    :root {
+      --font-display: "Instrument Serif", serif;
+      --font-body: "Manrope", sans-serif;
+      --font-mono: "DM Mono", monospace;
+      --font-primary: var(--font-body);
+    }
+
+    body {
+      font-family: var(--font-body);
+    }
+
+    /* EDITORIAL DISPLAY HEADINGS */
+
+    .hero h1,
+    .studio-heading,
+    .services-heading,
+    .manifesto-heading,
+    .contact-heading {
+      font-family: var(--font-display) !important;
+      font-weight: 400;
+      letter-spacing: -0.035em;
+    }
+
+    .hero h1 {
+      line-height: 0.88;
+    }
+
+    .studio-heading,
+    .services-heading,
+    .contact-heading {
+      line-height: 0.95;
+    }
+
+    .manifesto-heading {
+      line-height: 0.94;
+    }
+
+    /* SERIF EMPHASIS */
+
+    .studio-heading span,
+    .services-heading span,
+    .contact-heading span {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-weight: 400;
+    }
+
+    /* LARGE EDITORIAL COPY */
+
+    .large-copy {
+      font-family: var(--font-display) !important;
+      font-weight: 400;
+      letter-spacing: -0.025em;
+      line-height: 1.12;
+    }
+
+    /* SERVICE TITLES */
+
+    .service-title {
+      font-family: var(--font-display) !important;
+      font-weight: 400;
+      letter-spacing: -0.02em;
+    }
+
+    /* MANIFESTO STATEMENT */
+
+    .manifesto-statement > p,
+    .manifesto-statement p span {
+      font-family: var(--font-display);
+      font-weight: 400;
+    }
+
+    /* BODY TYPOGRAPHY */
+
+    .hero-bottom p,
+    .studio-description,
+    .studio-description p,
+    .service-description,
+    .service-detail-columns p,
+    .service-detail-columns li,
+    .services-footer p,
+    .manifesto-description p {
+      font-family: var(--font-body);
+    }
+
+    /* TECHNICAL TYPOGRAPHY */
+
+    .hero-meta,
+    .eyebrow,
+    .header-center,
+    .menu-label,
+    .menu-bottom,
+    .section-number,
+    .section-aside,
+    .visual-caption,
+    .visual-index,
+    .hero-footer,
+    .service-num,
+    .service-summary,
+    .service-detail-label,
+    .manifesto-eyebrow,
+    .manifesto-index,
+    .manifesto-statement-label,
+    .manifesto-bottom,
+    .contact-bottom,
+    .footer-bottom {
+      font-family: var(--font-mono);
+    }
+
+    /* NAVIGATION */
+
+    .menu-panel a,
+    .footer-links a {
+      font-family: var(--font-body);
+    }
+
+    /* RESPONSIVE TYPOGRAPHY */
+
+    @media (max-width: 768px) {
+      .hero h1 {
+        line-height: 0.93;
+        letter-spacing: -0.025em;
+      }
+
+      .studio-heading,
+      .services-heading,
+      .contact-heading {
+        line-height: 0.98;
+      }
+
+      .manifesto-heading {
+        line-height: 0.98;
+      }
+    }
+  </style>
 
   <!-- THREE.JS IMPORT MAP -->
   <script type="importmap">
