@@ -3876,3 +3876,81 @@ p {
     transition: none !important;
   }
 }
+/* ==========================================
+   MYRLORE — EDITORIAL DISPLAY TYPOGRAPHY
+========================================== */
+
+:root {
+  --font-display: "Sora", sans-serif;
+}
+
+/* Large display headings */
+
+h1,
+h2,
+h3,
+.hero-title,
+.hero-heading,
+.studio-heading,
+.manifesto-heading,
+.manifesto-title,
+.section-heading,
+.contact-heading,
+.contact-title,
+.large-heading {
+  font-family: var(--font-display);
+  font-weight: 500;
+  letter-spacing: -0.045em;
+  word-spacing: 0.075em;
+  line-height: 0.98;
+  font-kerning: normal;
+  text-wrap: balance;
+}
+
+/* Oversized typography */
+
+.hero-title,
+.hero-heading,
+.studio-heading,
+.manifesto-heading,
+.manifesto-title,
+.contact-heading,
+.contact-title {
+  font-weight: 500;
+  letter-spacing: -0.05em;
+  word-spacing: 0.085em;
+}
+
+/* Preserve emphasis styling */
+
+h1 span,
+h2 span,
+h3 span,
+.hero-title span,
+.studio-heading span,
+.manifesto-heading span,
+.manifesto-title span,
+.contact-title span {
+  font-family: inherit;
+}
+
+/* Mobile typography */
+
+@media (max-width: 768px) {
+  h1,
+  h2,
+  h3,
+  .hero-title,
+  .hero-heading,
+  .studio-heading,
+  .manifesto-heading,
+  .manifesto-title,
+  .section-heading,
+  .contact-heading,
+  .contact-title,
+  .large-heading {
+    letter-spacing: -0.04em;
+    word-spacing: 0.055em;
+    line-height: 1.04;
+  }
+}
