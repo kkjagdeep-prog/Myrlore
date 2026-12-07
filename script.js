@@ -1,7 +1,7 @@
-
 /* ==========================================
    MYRLORE® — MAIN INTERACTION SYSTEM
    A2 CHROME SCULPTURE · GSAP · UI
+   EDITORIAL TEXT REVEALS
    FAST EDITORIAL SERVICES ACCORDION
    CAPRI CINEMATIC SECRET ARCHIVE
 ========================================== */
@@ -181,37 +181,98 @@
 
   /* ==========================================
      GSAP REVEALS
+     EDITORIAL TEXT REVEAL SYSTEM
+     SCROLLTRIGGER + OBSERVER FALLBACK
   ========================================== */
 
   const revealElements = $$(".reveal");
 
   if (gsapInstance && !reducedMotion) {
-    revealElements.forEach(element => {
+
+    function animateReveal(element) {
+      if (element.dataset.revealPlayed === "true") return;
+
+      element.dataset.revealPlayed = "true";
+
       gsapInstance.fromTo(
         element,
         {
-          y: 45,
-          opacity: 0
+          y: 34,
+          opacity: 0,
+          filter: "blur(5px)"
         },
         {
           y: 0,
           opacity: 1,
-          duration: 0.7,
+          filter: "blur(0px)",
+          duration: 1.05,
           ease: "power3.out",
-          clearProps: "transform",
-          scrollTrigger: ScrollTriggerPlugin
-            ? {
-                trigger: element,
-                start: "top 88%",
-                once: true
-              }
-            : undefined,
+          clearProps: "transform,filter",
           onComplete: () => {
             element.classList.add("is-visible");
           }
         }
       );
-    });
+    }
+
+    if (ScrollTriggerPlugin) {
+
+      revealElements.forEach(element => {
+        gsapInstance.fromTo(
+          element,
+          {
+            y: 34,
+            opacity: 0,
+            filter: "blur(5px)"
+          },
+          {
+            y: 0,
+            opacity: 1,
+            filter: "blur(0px)",
+            duration: 1.05,
+            ease: "power3.out",
+            clearProps: "transform,filter",
+            scrollTrigger: {
+              trigger: element,
+              start: "top 88%",
+              once: true
+            },
+            onComplete: () => {
+              element.classList.add("is-visible");
+              element.dataset.revealPlayed = "true";
+            }
+          }
+        );
+      });
+
+    } else if ("IntersectionObserver" in window) {
+
+      const revealObserver = new IntersectionObserver(
+        entries => {
+          entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+
+            animateReveal(entry.target);
+            revealObserver.unobserve(entry.target);
+          });
+        },
+        {
+          threshold: 0.12,
+          rootMargin: "0px 0px -45px 0px"
+        }
+      );
+
+      revealElements.forEach(element => {
+        revealObserver.observe(element);
+      });
+
+    } else {
+
+      revealElements.forEach(animateReveal);
+
+    }
+
+    /* HERO INTRO */
 
     const heroCopy = $(".hero-copy");
 
@@ -219,25 +280,31 @@
       gsapInstance.fromTo(
         heroCopy,
         {
-          y: 30,
-          opacity: 0
+          y: 28,
+          opacity: 0,
+          filter: "blur(5px)"
         },
         {
           y: 0,
           opacity: 1,
-          duration: 0.85,
-          delay: 0.2,
+          filter: "blur(0px)",
+          duration: 1.25,
+          delay: 0.35,
           ease: "power3.out",
-          clearProps: "transform"
+          clearProps: "transform,filter"
         }
       );
     }
+
   } else {
+
     revealElements.forEach(element => {
       element.classList.add("is-visible");
       element.style.opacity = "1";
       element.style.transform = "none";
+      element.style.filter = "none";
     });
+
   }
 
   /* ==========================================
