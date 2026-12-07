@@ -3954,3 +3954,75 @@ h3 span,
     line-height: 1.04;
   }
 }
+
+
+/* =====================================================
+   MYRLORE — REFINED SCROLL REVEALS
+   Final motion override — December 2026
+   Keeps the existing visual design and interactions.
+===================================================== */
+
+.reveal {
+  opacity: 0;
+  transform: translate3d(0, 24px, 0);
+  transition:
+    opacity .68s cubic-bezier(.22, 1, .36, 1),
+    transform .68s cubic-bezier(.22, 1, .36, 1);
+  will-change: opacity, transform;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Avoid hover motion competing with touch interaction. */
+@media (hover: none), (pointer: coarse) {
+  .service-trigger:hover .service-title {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+/* Respect reduced-motion preferences across the full stylesheet. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  .reveal,
+  .reveal.is-visible,
+  .service-item,
+  .service-trigger,
+  .service-title,
+  .service-details,
+  .service-details-inner,
+  .service-arrow,
+  .menu-panel,
+  .page-loader,
+  .page-transition,
+  .transition-content,
+  .transition-curtain,
+  .transition-progress span,
+  .secret-archive,
+  .secret-return,
+  .round-link,
+  .contact-email,
+  .contact-email span,
+  .footer-links a,
+  .footer-bottom a,
+  .text-link {
+    opacity: 1;
+    transform: none !important;
+    translate: none !important;
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+
+  .cursor-glow,
+  .cursor-glow::before,
+  .cursor-glow::after {
+    display: none !important;
+  }
+}
